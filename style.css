@@ -26,6 +26,7 @@ h1,
 h2,
 h3 {
   font-family: "Playfair Display", serif;
+  font-weight: 500;
 }
 
 h1 {
@@ -986,8 +987,7 @@ section {
 }
 
 .site-footer {
-  position: relative;
-  padding: 75px 40px 28px;
+  padding: 48px 40px 24px;
   background: #050b18;
   color: #ffffff;
   border-top: 1px solid rgba(78, 205, 196, 0.28);
@@ -996,80 +996,47 @@ section {
 .footer-container {
   width: min(1280px, 100%);
   margin: 0 auto;
-}
-
-.footer-main {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 70px;
-  padding-bottom: 55px;
-}
-
-.footer-brand {
-  max-width: 430px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 36px 60px;
 }
 
 .footer-logo {
   display: inline-flex;
   align-items: center;
-  margin-bottom: 22px;
+  justify-self: start;
 }
 
 .footer-logo img {
   display: block;
-  height: 32px;
   width: auto;
+  height: 32px;
 }
 
-.footer-brand p {
-  max-width: 390px;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 1rem;
-  line-height: 1.75;
-}
-
-.footer-contact,
-.footer-links {
+.footer-contact {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 11px;
+  align-items: flex-end;
+  gap: 8px;
 }
 
-.footer-contact h2,
-.footer-links h2 {
-  margin: 0 0 10px;
-  color: #ff5ca8;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.footer-contact a,
-.footer-links a {
+.footer-contact a {
   color: rgba(255, 255, 255, 0.78);
   font-size: 0.96rem;
   line-height: 1.5;
   text-decoration: none;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
+  transition: color 0.2s ease;
 }
 
-.footer-contact a:hover,
-.footer-links a:hover {
+.footer-contact a:hover {
   color: #4ecdc4;
-  transform: translateX(3px);
 }
 
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding-top: 24px;
+.footer-copyright {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 22px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.48);
   font-size: 0.84rem;
@@ -1077,25 +1044,23 @@ section {
 
 /* MOBIIL */
 
-@media (max-width: 800px) {
+@media (max-width: 600px) {
   .site-footer {
-    padding: 60px 24px 26px;
+    padding: 40px 24px 22px;
   }
 
-  .footer-main {
+  .footer-container {
     grid-template-columns: 1fr;
-    gap: 38px;
-    padding-bottom: 42px;
+    gap: 24px;
   }
 
-  .footer-brand {
-    max-width: 100%;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
+  .footer-contact {
     align-items: flex-start;
-    gap: 8px;
+  }
+
+  .footer-copyright {
+    grid-column: auto;
+    padding-top: 20px;
   }
 }
 
@@ -1450,6 +1415,7 @@ section {
 
 .management-box h3 {
   margin: 0 0 10px;
+  font-weight: 500;
 
   color: #ff66c4;
 
@@ -1707,6 +1673,7 @@ section {
 
 .benefit-slide h2 {
   margin: 0 0 20px;
+  font-weight: 500;
 
   font-size: clamp(3.5rem, 6vw, 6.2rem);
   line-height: 0.95;
@@ -1831,6 +1798,7 @@ section {
 
   .benefit-slide h2 {
     margin-bottom: 18px;
+    font-weight: 500;
 
     font-size: clamp(3rem, 16vw, 4.7rem);
   }
@@ -1889,6 +1857,7 @@ section {
 
 .sales-head h2 {
   margin: 0 0 20px;
+  font-weight: 500;
 
   color: #ffffff;
 
@@ -1936,6 +1905,7 @@ section {
 
 .sales-box h3 {
   margin: 0 0 18px;
+  font-weight: 500;
 
   color: #ff66c4; /* pink */
 
