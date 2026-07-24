@@ -890,7 +890,6 @@ section {
   font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: 0.22em;
-  text-transform: uppercase;
 }
 
 /* =========================
@@ -1118,7 +1117,7 @@ section {
   background: #000000;
 
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.45;
 
   list-style: none;
@@ -1152,7 +1151,6 @@ section {
 
   color: #59d8ff;
 
-  font-family: Arial, sans-serif;
   font-size: 1.7rem;
   font-weight: 300;
   line-height: 1;
@@ -1421,7 +1419,6 @@ section {
 
   font-size: 1.65rem;
   line-height: 1.3;
-  font-weight: 700;
 }
 
 /* ROHELINE KOODIRIDA */
@@ -1675,9 +1672,9 @@ section {
   margin: 0 0 20px;
   font-weight: 500;
 
-  font-size: clamp(3.5rem, 6vw, 6.2rem);
+  font-size: clamp(3.2rem, 5vw, 5rem);
   line-height: 0.95;
-  font-weight: 600;
+
   letter-spacing: -0.05em;
 
   color: #ffffff;
@@ -1911,7 +1908,6 @@ section {
 
   font-size: 1.65rem;
   line-height: 1.25;
-  font-weight: 700;
 }
 
 .sales-box p {
@@ -1929,9 +1925,9 @@ section {
 
   color: #61ff8d; /* erk roheline */
 
-  font-size: 2rem;
+  font-size: 1, 7rem;
   line-height: 1.2;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* NUPP */
