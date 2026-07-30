@@ -407,13 +407,16 @@
       <section class="simple-projects" id="tood">
         <div class="simple-projects-head">
           <p class="simple-projects-label">
-            // Jakobson WEBi esimesed projektid
+            // Valminud ja kasutuses olevad veebid
           </p>
+
+          <h2>Jakobson WEBi tehtud tööd</h2>
+
+          <p>Veebilehed, mis töötavad iga päev päris ettevõtete heaks.</p>
         </div>
 
         <div class="simple-projects-slider">
           <!-- UUS LILL -->
-
           <article class="simple-project-slide simple-project-slide-active">
             <a
               class="simple-project-image"
@@ -423,7 +426,7 @@
             >
               <img
                 src="/images/JWEB-uuslill.png"
-                alt="UUS LILL veebilehe kujundus"
+                alt="Uus Lill Haapsalu lillepoe veebileht"
                 width="900"
                 height="675"
                 loading="lazy"
@@ -432,11 +435,20 @@
             </a>
 
             <div class="simple-project-info">
-              <div>
-                <p class="simple-project-number">01 / 03</p>
-                <h3>UUS LILL</h3>
-                <p>Kunstiline ja loodusest inspireeritud lillepoe veeb.</p>
-              </div>
+              <p class="simple-project-number">01 / 03</p>
+
+              <h3>UUS LILL</h3>
+
+              <p class="simple-project-lead">
+                Haapsalu lillepoe kunstiline ja loodusest inspireeritud veeb.
+              </p>
+
+              <ul class="simple-project-features">
+                <li>WordPressist ümber ehitatud</li>
+                <li>Kohalik SEO Haapsalu piirkonnale</li>
+                <li>Kiire ja telefonis mugav kasutada</li>
+                <li>Veebimajutuse kuutasu 0 €</li>
+              </ul>
 
               <a
                 href="https://uuslill.ee"
@@ -450,7 +462,6 @@
           </article>
 
           <!-- FLORIST JAKOBSON -->
-
           <article class="simple-project-slide">
             <a
               class="simple-project-image"
@@ -460,7 +471,7 @@
             >
               <img
                 src="/images/JWEB-floristjakobson.png"
-                alt="Florist Jakobson veebilehe kujundus"
+                alt="Florist Jakobsoni veebileht"
                 width="900"
                 height="675"
                 loading="lazy"
@@ -469,11 +480,21 @@
             </a>
 
             <div class="simple-project-info">
-              <div>
-                <p class="simple-project-number">02 / 03</p>
-                <h3>Florist Jakobson</h3>
-                <p>Elegantne ja minimalistlik premium-brändi veeb.</p>
-              </div>
+              <p class="simple-project-number">02 / 03</p>
+
+              <h3>Florist Jakobson</h3>
+
+              <p class="simple-project-lead">
+                Elegantne ja rahulik veeb floristiteenuste tutvustamiseks
+                Tallinnas ja Harjumaal.
+              </p>
+
+              <ul class="simple-project-features">
+                <li>Premium-brändi visuaalne identiteet</li>
+                <li>Selgelt esitatud teenused</li>
+                <li>Kohalik leitavus Tallinnas ja Harjumaal</li>
+                <li>Veebimajutuse kuutasu 0 €</li>
+              </ul>
 
               <a
                 href="https://floristjakobson.ee"
@@ -487,7 +508,6 @@
           </article>
 
           <!-- MATUSEPARG -->
-
           <article class="simple-project-slide">
             <a
               class="simple-project-image"
@@ -497,7 +517,7 @@
             >
               <img
                 src="/images/JWEB-matuseparg.png"
-                alt="Matuseparg.ee veebilehe kujundus"
+                alt="Matuseparg.ee matusepärgade veebileht"
                 width="900"
                 height="675"
                 loading="lazy"
@@ -506,11 +526,21 @@
             </a>
 
             <div class="simple-project-info">
-              <div>
-                <p class="simple-project-number">03 / 03</p>
-                <h3>Matuseparg</h3>
-                <p>Rahulik ja selge teenuseleht Tallinnale ja Harjumaale.</p>
-              </div>
+              <p class="simple-project-number">03 / 03</p>
+
+              <h3>Matuseparg</h3>
+
+              <p class="simple-project-lead">
+                Rahulik ja selge teenuseleht matusepärgade tellimiseks Tallinnas
+                ja Harjumaal.
+              </p>
+
+              <ul class="simple-project-features">
+                <li>Selge toodete ja hindade esitlus</li>
+                <li>Lihtne tellimisteekond</li>
+                <li>Kohalik SEO eri piirkondadele</li>
+                <li>Veebimajutuse kuutasu 0 €</li>
+              </ul>
 
               <a
                 href="https://matuseparg.ee"
@@ -763,18 +793,6 @@
               esimesel võimalusel ning vaatame koos, milline lahendus sinu
               ettevõttele kõige paremini sobib.
             </p>
-
-            <div class="order-form-contact">
-              <a href="tel:+37253423572">
-                <span class="order-form-contact-title">Telefon</span>
-                <span>+372 5342 3572</span>
-              </a>
-
-              <a href="mailto:ville.jakobson@gmail.com">
-                <span class="order-form-contact-title">E-post</span>
-                <span>ville.jakobson@gmail.com</span>
-              </a>
-            </div>
 
             <p class="order-form-note">
               // Esimene vestlus ei kohusta millekski.
@@ -1042,37 +1060,56 @@
           showSlide(previousIndex);
         }
 
-        function restartSlider() {
-          clearInterval(sliderInterval);
+        function startSlider() {
+          stopSlider();
 
           sliderInterval = setInterval(function () {
             nextSlide();
-          }, 5000);
+          }, 8000);
+        }
+
+        function stopSlider() {
+          if (sliderInterval) {
+            clearInterval(sliderInterval);
+          }
         }
 
         if (nextButton) {
           nextButton.addEventListener("click", function () {
             nextSlide();
-            restartSlider();
+            startSlider();
           });
         }
 
         if (previousButton) {
           previousButton.addEventListener("click", function () {
             previousSlide();
-            restartSlider();
+            startSlider();
           });
         }
 
         dots.forEach(function (dot, index) {
           dot.addEventListener("click", function () {
             showSlide(index);
-            restartSlider();
+            startSlider();
           });
         });
 
+        const projectsSection = document.querySelector(".simple-projects");
+
+        if (projectsSection) {
+          projectsSection.addEventListener("mouseenter", stopSlider);
+          projectsSection.addEventListener("mouseleave", startSlider);
+
+          projectsSection.addEventListener("focusin", stopSlider);
+          projectsSection.addEventListener("focusout", startSlider);
+        }
+
         showSlide(0);
-        restartSlider();
+
+        if (slides.length > 1) {
+          startSlider();
+        }
       });
     </script>
   </body>
