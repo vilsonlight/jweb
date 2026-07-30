@@ -878,6 +878,31 @@
       </div>
     </footer>
 
+    <!-- VILLE AI TEGELANE -->
+
+    <div class="ville-ai" id="villeAi">
+      <div class="ville-ai-message" id="villeAiMessage">
+        Hei, olen VilleAI… ärge Villele öelge, et ma siin eputan.
+      </div>
+
+      <button
+        class="ville-ai-button"
+        id="villeAiButton"
+        type="button"
+        aria-label="Ava VilleAI sõnum"
+        aria-expanded="false"
+      >
+        <img
+          src="/images/ville-ai.webp"
+          alt=""
+          width="260"
+          height="420"
+          loading="lazy"
+          decoding="async"
+        />
+      </button>
+    </div>
+
     <script>
       const bigSlides = document.querySelectorAll(".big-slide");
       let bigCurrent = 0;
@@ -1111,6 +1136,40 @@
           startSlider();
         }
       });
+    </script>
+    <script>
+      const villeAi = document.getElementById("villeAi");
+      const villeAiButton = document.getElementById("villeAiButton");
+      const villeAiMessage = document.getElementById("villeAiMessage");
+
+      if (villeAi && villeAiButton && villeAiMessage) {
+        villeAiButton.addEventListener("click", function () {
+          const messageIsVisible =
+            villeAiMessage.classList.toggle("is-visible");
+
+          villeAiButton.setAttribute("aria-expanded", String(messageIsVisible));
+        });
+
+        let movementWaiting = false;
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            if (movementWaiting) return;
+
+            movementWaiting = true;
+
+            window.requestAnimationFrame(function () {
+              const movement = Math.sin(window.scrollY * 0.008) * 18;
+
+              villeAi.style.transform = `translateY(${18 + movement}px)`;
+
+              movementWaiting = false;
+            });
+          },
+          { passive: true },
+        );
+      }
     </script>
   </body>
 </html>

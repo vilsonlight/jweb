@@ -2525,3 +2525,137 @@ section {
     font-size: 2.1rem;
   }
 }
+
+/* =========================
+   VILLE AI TEGELANE
+========================= */
+
+.ville-ai {
+  position: fixed;
+  right: 24px;
+  bottom: 0;
+  z-index: 1000;
+
+  width: clamp(120px, 13vw, 230px);
+
+  transform: translateY(18px);
+  transition:
+    transform 0.25s ease-out,
+    opacity 0.3s ease;
+
+  animation: villeAiFloat 4s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+.ville-ai-button {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  display: block;
+
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+
+  pointer-events: auto;
+}
+
+.ville-ai-button img {
+  width: 100%;
+  height: auto;
+
+  display: block;
+
+  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.4));
+}
+
+.ville-ai-message {
+  position: absolute;
+  right: 75%;
+  bottom: 70%;
+
+  width: 210px;
+  padding: 14px 16px;
+
+  color: #ffffff;
+  background: #061426;
+  border: 1px solid #2e9cff;
+
+  font-size: 0.9rem;
+  line-height: 1.45;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+
+  pointer-events: none;
+}
+
+.ville-ai-message::after {
+  content: "";
+
+  position: absolute;
+  right: -9px;
+  bottom: 20px;
+
+  width: 16px;
+  height: 16px;
+
+  background: #061426;
+  border-top: 1px solid #2e9cff;
+  border-right: 1px solid #2e9cff;
+
+  transform: rotate(45deg);
+}
+
+.ville-ai-message.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@keyframes villeAiFloat {
+  0%,
+  100% {
+    margin-bottom: 0;
+  }
+
+  50% {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  .ville-ai {
+    right: 8px;
+    width: 105px;
+  }
+
+  .ville-ai-message {
+    position: fixed;
+    right: 18px;
+    bottom: 125px;
+
+    width: min(230px, calc(100vw - 36px));
+  }
+
+  .ville-ai-message::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ville-ai {
+    animation: none;
+    transition: none;
+  }
+}
