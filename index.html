@@ -880,27 +880,23 @@
 
     <!-- VILLE AI TEGELANE -->
 
-    <div class="ville-ai" id="villeAi">
-      <div class="ville-ai-message" id="villeAiMessage">
+    <div class="ville-ai" id="villeAi" aria-hidden="true">
+      <div
+        class="ville-ai-message"
+        id="villeAiMessage"
+        role="status"
+        aria-live="polite"
+      >
         Hei, olen VilleAI… ärge Villele öelge, et ma siin eputan.
       </div>
 
-      <button
-        class="ville-ai-button"
-        id="villeAiButton"
-        type="button"
-        aria-label="Ava VilleAI sõnum"
-        aria-expanded="false"
-      >
-        <img
-          src="/images/ville-ai.webp"
-          alt=""
-          width="260"
-          height="420"
-          loading="lazy"
-          decoding="async"
-        />
-      </button>
+      <img
+        src="/images/ville-ai.webp"
+        alt=""
+        width="260"
+        height="420"
+        decoding="async"
+      />
     </div>
 
     <script>
@@ -1137,39 +1133,74 @@
         }
       });
     </script>
+
     <script>
-      const villeAi = document.getElementById("villeAi");
-      const villeAiButton = document.getElementById("villeAiButton");
-      const villeAiMessage = document.getElementById("villeAiMessage");
+      document.addEventListener("DOMContentLoaded", function () {
+        const villeAi = document.getElementById("villeAi");
+        const villeAiMessage = document.getElementById("villeAiMessage");
 
-      if (villeAi && villeAiButton && villeAiMessage) {
-        villeAiButton.addEventListener("click", function () {
-          const messageIsVisible =
-            villeAiMessage.classList.toggle("is-visible");
+        if (!villeAi || !villeAiMessage) return;
 
-          villeAiButton.setAttribute("aria-expanded", String(messageIsVisible));
-        });
+        const isDesktop = window.matchMedia("(min-width: 701px)").matches;
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
 
-        let movementWaiting = false;
+        if (!isDesktop) return;
 
-        window.addEventListener(
-          "scroll",
-          function () {
-            if (movementWaiting) return;
+        /*
+      VilleAI ilmub ühe brauserikülastuse jooksul ainult ühe korra.
+      Lehe värskendamisel ta uuesti ei ilmu.
+    */
+        if (sessionStorage.getItem("villeAiShown") === "true") {
+          villeAi.remove();
+          return;
+        }
 
-            movementWaiting = true;
+        sessionStorage.setItem("villeAiShown", "true");
 
-            window.requestAnimationFrame(function () {
-              const movement = Math.sin(window.scrollY * 0.008) * 18;
+        if (reducedMotion) {
+          villeAi.classList.add("is-visible", "is-speaking");
 
-              villeAi.style.transform = `translateY(${18 + movement}px)`;
+          setTimeout(function () {
+            villeAi.classList.remove("is-speaking");
+            villeAi.classList.add("is-leaving");
+          }, 5000);
 
-              movementWaiting = false;
-            });
-          },
-          { passive: true },
-        );
-      }
+          setTimeout(function () {
+            villeAi.remove();
+          }, 5600);
+
+          return;
+        }
+
+        /* VilleAI tuleb ekraanile */
+        setTimeout(function () {
+          villeAi.classList.add("is-visible");
+          villeAi.setAttribute("aria-hidden", "false");
+        }, 1800);
+
+        /* Jutupilv ilmub */
+        setTimeout(function () {
+          villeAi.classList.add("is-speaking");
+        }, 3000);
+
+        /* Jutupilv kaob */
+        setTimeout(function () {
+          villeAi.classList.remove("is-speaking");
+        }, 6800);
+
+        /* VilleAI lahkub */
+        setTimeout(function () {
+          villeAi.classList.add("is-leaving");
+          villeAi.setAttribute("aria-hidden", "true");
+        }, 7400);
+
+        /* Element eemaldatakse lehelt */
+        setTimeout(function () {
+          villeAi.remove();
+        }, 8500);
+      });
     </script>
   </body>
 </html>

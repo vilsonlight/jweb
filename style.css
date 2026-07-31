@@ -2536,68 +2536,70 @@ section {
   bottom: 0;
   z-index: 1000;
 
-  width: clamp(120px, 13vw, 230px);
+  width: clamp(140px, 13vw, 230px);
 
-  transform: translateY(18px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(100% + 60px));
+
   transition:
-    transform 0.25s ease-out,
-    opacity 0.3s ease;
-
-  animation: villeAiFloat 4s ease-in-out infinite;
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    visibility 0.45s ease;
 
   pointer-events: none;
 }
 
-.ville-ai-button {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-
-  display: block;
-
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-
-  pointer-events: auto;
+.ville-ai.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
 }
 
-.ville-ai-button img {
+.ville-ai.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(100% + 60px));
+}
+
+.ville-ai img {
   width: 100%;
   height: auto;
-
   display: block;
 
-  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.42));
+
+  animation: villeAiFloat 3.5s ease-in-out infinite;
 }
+
+/* JUTUPILV */
 
 .ville-ai-message {
   position: absolute;
-  right: 75%;
+  right: 78%;
   bottom: 70%;
 
-  width: 210px;
-  padding: 14px 16px;
+  width: 230px;
+  padding: 15px 17px;
 
   color: #ffffff;
   background: #061426;
   border: 1px solid #2e9cff;
 
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 0.95rem;
+  line-height: 1.5;
 
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
 
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
+  transform: translateY(10px) scale(0.96);
+  transform-origin: right bottom;
 
   transition:
-    opacity 0.25s ease,
-    transform 0.25s ease,
-    visibility 0.25s ease;
-
-  pointer-events: none;
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease;
 }
 
 .ville-ai-message::after {
@@ -2617,45 +2619,38 @@ section {
   transform: rotate(45deg);
 }
 
-.ville-ai-message.is-visible {
+.ville-ai.is-speaking .ville-ai-message {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 @keyframes villeAiFloat {
   0%,
   100% {
-    margin-bottom: 0;
+    transform: translateY(0);
   }
 
   50% {
-    margin-bottom: 10px;
+    transform: translateY(-9px);
   }
 }
 
+/* TELEFONIS VILLEAI EI ILMU */
+
 @media (max-width: 700px) {
   .ville-ai {
-    right: 8px;
-    width: 105px;
-  }
-
-  .ville-ai-message {
-    position: fixed;
-    right: 18px;
-    bottom: 125px;
-
-    width: min(230px, calc(100vw - 36px));
-  }
-
-  .ville-ai-message::after {
     display: none;
   }
 }
 
+/* VÄHENDATUD LIIKUMISE EELISTUS */
+
 @media (prefers-reduced-motion: reduce) {
-  .ville-ai {
+  .ville-ai,
+  .ville-ai img,
+  .ville-ai-message {
     animation: none;
-    transition: none;
+    transition-duration: 0.01ms;
   }
 }
