@@ -878,8 +878,7 @@
       </div>
     </footer>
 
-    <!-- VILLE AI TEGELANE -->
-
+    <!-- ASENDA PRAEGUNE .ville-ai ELEMENT SELLEGA -->
     <div class="ville-ai" id="villeAi" aria-hidden="true">
       <div
         class="ville-ai-message"
@@ -887,16 +886,28 @@
         role="status"
         aria-live="polite"
       >
-        Hei, olen VilleAI… ärge Villele öelge, et ma siin eputan.
+        Hei, Ville lubas mind siia tervitama.
       </div>
 
-      <img
-        src="/images/ville-ai.webp"
-        alt=""
-        width="260"
-        height="420"
-        decoding="async"
-      />
+      <div class="ville-ai-stage">
+        <img
+          class="ville-ai-body"
+          src="/images/villeai-body-web.png"
+          alt=""
+          width="470"
+          height="1477"
+          decoding="async"
+        />
+
+        <img
+          class="ville-ai-arm"
+          src="/images/villeai-arm-web.png"
+          alt=""
+          width="470"
+          height="1477"
+          decoding="async"
+        />
+      </div>
     </div>
 
     <script>
@@ -929,45 +940,46 @@
       const form = document.querySelector("#kontakt form");
       const message = document.getElementById("formMessage");
 
-      form.addEventListener("submit", async function (event) {
-        event.preventDefault();
+      if (form && message) {
+        form.addEventListener("submit", async function (event) {
+          event.preventDefault();
 
-        message.style.display = "none";
+          message.style.display = "none";
 
-        const formData = new FormData(form);
+          const formData = new FormData(form);
 
-        try {
-          const response = await fetch(form.action, {
-            method: form.method,
-            body: formData,
-            headers: {
-              Accept: "application/json",
-            },
-          });
+          try {
+            const response = await fetch(form.action, {
+              method: form.method,
+              body: formData,
+              headers: {
+                Accept: "application/json",
+              },
+            });
 
-          if (response.ok) {
+            if (response.ok) {
+              message.textContent =
+                "✔ Aitäh! Sain sinu soovi kätte. Võtan sinuga ühendust esimesel võimalusel.";
+
+              message.style.color = "#1a7f37";
+              message.style.display = "block";
+
+              form.reset();
+              message.scrollIntoView({ behavior: "smooth" });
+            } else {
+              throw new Error("Server error");
+            }
+          } catch (error) {
             message.textContent =
-              "✔ Aitäh! Sain sinu soovi kätte. Võtan sinuga ühendust esimesel võimalusel.";
+              "❌ Vormi saatmisel tekkis viga. Palun kirjuta otse: ville.jakobson@gmail.com";
 
-            message.style.color = "#1a7f37";
+            message.style.color = "red";
             message.style.display = "block";
 
-            form.reset();
-
             message.scrollIntoView({ behavior: "smooth" });
-          } else {
-            throw new Error("Server error");
           }
-        } catch (error) {
-          message.textContent =
-            "❌ Vormi saatmisel tekkis viga. Palun kirjuta otse: ville.jakobson@gmail.com";
-
-          message.style.color = "red";
-          message.style.display = "block";
-
-          message.scrollIntoView({ behavior: "smooth" });
-        }
-      });
+        });
+      }
     </script>
 
     <script>
@@ -1004,7 +1016,6 @@
 
           setTimeout(function () {
             currentSlide.classList.remove("benefit-slide-leaving");
-
             nextSlide.classList.add("benefit-slide-active");
 
             currentBenefit = nextBenefit;
@@ -1121,7 +1132,6 @@
         if (projectsSection) {
           projectsSection.addEventListener("mouseenter", stopSlider);
           projectsSection.addEventListener("mouseleave", startSlider);
-
           projectsSection.addEventListener("focusin", stopSlider);
           projectsSection.addEventListener("focusout", startSlider);
         }
@@ -1134,24 +1144,62 @@
       });
     </script>
 
+    <!-- VILLEAI TEGELANE -->
+
+    <div class="ville-ai" id="villeAi" aria-hidden="true">
+      <div
+        class="ville-ai-message"
+        id="villeAiMessage"
+        role="status"
+        aria-live="polite"
+      >
+        Hei, olen VilleAI… ärge Villele öelge, et ma siin eputan.
+      </div>
+
+      <div class="ville-ai-stage">
+        <img
+          class="ville-ai-body"
+          src="/images/villeai-body-web.png"
+          alt=""
+          width="470"
+          height="1477"
+          decoding="async"
+        />
+
+        <img
+          class="ville-ai-arm"
+          src="/images/villeai-arm-web.png"
+          alt=""
+          width="470"
+          height="1477"
+          decoding="async"
+        />
+      </div>
+    </div>
+
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const villeAi = document.getElementById("villeAi");
         const villeAiMessage = document.getElementById("villeAiMessage");
 
-        if (!villeAi || !villeAiMessage) return;
+        if (!villeAi || !villeAiMessage) {
+          return;
+        }
 
         const isDesktop = window.matchMedia("(min-width: 701px)").matches;
+
         const reducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
 
-        if (!isDesktop) return;
+        if (!isDesktop) {
+          return;
+        }
 
         /*
       VilleAI ilmub ühe brauserikülastuse jooksul ainult ühe korra.
-      Lehe värskendamisel ta uuesti ei ilmu.
     */
+
         if (sessionStorage.getItem("villeAiShown") === "true") {
           villeAi.remove();
           return;
@@ -1161,10 +1209,12 @@
 
         if (reducedMotion) {
           villeAi.classList.add("is-visible", "is-speaking");
+          villeAi.setAttribute("aria-hidden", "false");
 
           setTimeout(function () {
             villeAi.classList.remove("is-speaking");
             villeAi.classList.add("is-leaving");
+            villeAi.setAttribute("aria-hidden", "true");
           }, 5000);
 
           setTimeout(function () {
@@ -1175,28 +1225,45 @@
         }
 
         /* VilleAI tuleb ekraanile */
+
         setTimeout(function () {
           villeAi.classList.add("is-visible");
           villeAi.setAttribute("aria-hidden", "false");
         }, 1800);
 
+        /* VilleAI lehvitab */
+
+        setTimeout(function () {
+          villeAi.classList.add("is-waving");
+        }, 2500);
+
         /* Jutupilv ilmub */
+
         setTimeout(function () {
           villeAi.classList.add("is-speaking");
         }, 3000);
 
+        /* Käeliigutus lõpeb */
+
+        setTimeout(function () {
+          villeAi.classList.remove("is-waving");
+        }, 20000);
+
         /* Jutupilv kaob */
+
         setTimeout(function () {
           villeAi.classList.remove("is-speaking");
         }, 6800);
 
         /* VilleAI lahkub */
+
         setTimeout(function () {
           villeAi.classList.add("is-leaving");
           villeAi.setAttribute("aria-hidden", "true");
-        }, 7400);
+        }, 12400);
 
-        /* Element eemaldatakse lehelt */
+        /* VilleAI eemaldatakse */
+
         setTimeout(function () {
           villeAi.remove();
         }, 8500);

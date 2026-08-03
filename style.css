@@ -2550,11 +2550,15 @@ section {
   pointer-events: none;
 }
 
+/* VILLEAI TULEB EKRAANILE */
+
 .ville-ai.is-visible {
   opacity: 1;
   visibility: visible;
   transform: translateX(0);
 }
+
+/* VILLEAI LAHKUB EKRAANILT */
 
 .ville-ai.is-leaving {
   opacity: 0;
@@ -2562,22 +2566,87 @@ section {
   transform: translateX(calc(100% + 60px));
 }
 
-.ville-ai img {
+/* =========================
+   KEHA JA KÄE ÜHINE ALA
+========================= */
+
+.ville-ai-stage {
+  position: relative;
+
   width: 100%;
-  height: auto;
-  display: block;
+  aspect-ratio: 1023 / 1537;
 
   filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.42));
-
   animation: villeAiFloat 3.5s ease-in-out infinite;
 }
 
-/* JUTUPILV */
+.ville-ai-body,
+.ville-ai-arm {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* KEHA */
+
+.ville-ai-body {
+  z-index: 1;
+}
+
+/* ERALDI LEHVITAV KÄSI */
+
+.ville-ai-arm {
+  z-index: 2;
+
+  /*
+    Käe pöördepunkt ehk õlaliide.
+    Kui õlg liigub, timmi ainult neid kahte arvu.
+  */
+  transform-origin: 35% 21%;
+}
+
+/* =========================
+   KÄE LEHVITAMINE
+========================= */
+
+/*
+  Animatsioon töötab ainult siis,
+  kui JavaScript lisab klassi is-waving.
+*/
+
+.ville-ai.is-waving .ville-ai-arm {
+  animation: villeAiWave 0.65s ease-in-out 3;
+}
+
+@keyframes villeAiWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-2deg);
+  }
+
+  75% {
+    transform: rotate(2deg);
+  }
+}
+
+/* =========================
+   JUTUPILV
+========================= */
 
 .ville-ai-message {
   position: absolute;
   right: 78%;
-  bottom: 70%;
+  bottom: 32%;
+  z-index: 3;
 
   width: 230px;
   padding: 15px 17px;
@@ -2602,6 +2671,8 @@ section {
     visibility 0.3s ease;
 }
 
+/* JUTUPILVE NOOL */
+
 .ville-ai-message::after {
   content: "";
 
@@ -2619,11 +2690,17 @@ section {
   transform: rotate(45deg);
 }
 
+/* JUTUPILV NÄHTAVAKS */
+
 .ville-ai.is-speaking .ville-ai-message {
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
 }
+
+/* =========================
+   VILLEAI KERGE HÕLJUMINE
+========================= */
 
 @keyframes villeAiFloat {
   0%,
@@ -2636,7 +2713,9 @@ section {
   }
 }
 
-/* TELEFONIS VILLEAI EI ILMU */
+/* =========================
+   TELEFONIS VILLEAI EI ILMU
+========================= */
 
 @media (max-width: 700px) {
   .ville-ai {
@@ -2644,11 +2723,14 @@ section {
   }
 }
 
-/* VÄHENDATUD LIIKUMISE EELISTUS */
+/* =========================
+   VÄHENDATUD LIIKUMISE EELISTUS
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
   .ville-ai,
-  .ville-ai img,
+  .ville-ai-stage,
+  .ville-ai-arm,
   .ville-ai-message {
     animation: none;
     transition-duration: 0.01ms;
