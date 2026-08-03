@@ -2602,6 +2602,8 @@ section {
 
 .ville-ai-arm {
   z-index: 2;
+  left: 6px;
+  transform-origin: 35% 21%;
 
   /*
     Käe pöördepunkt ehk õlaliide.
