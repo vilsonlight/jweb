@@ -2719,9 +2719,56 @@ section {
    TELEFONIS VILLEAI EI ILMU
 ========================= */
 
+/* =========================
+   VILLEAI TELEFONIS
+========================= */
+
 @media (max-width: 700px) {
   .ville-ai {
-    display: none;
+    display: block;
+
+    right: 6px;
+    bottom: 0;
+
+    /* Tegelase kõrgus ligikaudu 50% ekraanist */
+    width: min(calc(50vh * 0.666), 72vw);
+
+    transform: translateX(calc(100% + 30px));
+  }
+
+  .ville-ai.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  .ville-ai.is-leaving {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(calc(100% + 30px));
+  }
+
+  .ville-ai-message {
+    right: 52%;
+    bottom: 28%;
+
+    width: min(190px, 48vw);
+    padding: 11px 12px;
+
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .ville-ai-message::after {
+    right: -7px;
+    bottom: 17px;
+
+    width: 13px;
+    height: 13px;
+  }
+
+  .ville-ai-arm {
+    left: 4px;
   }
 }
 
