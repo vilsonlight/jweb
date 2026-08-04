@@ -1158,16 +1158,21 @@
         ).matches;
 
         /*
-      VilleAI ilmub ühe brauserikülastuse jooksul ainult ühe korra.
-      V2 võimaldab uut mobiiliversiooni kohe katsetada.
-    */
+  VilleAI ilmub uuesti vähemalt 10 sekundi möödudes.
+*/
 
-        if (sessionStorage.getItem("villeAiShownV2") === "true") {
+        const villeAiLastShown = localStorage.getItem("villeAiLastShownV3");
+        const testTime = 10 * 1000;
+
+        if (
+          villeAiLastShown &&
+          Date.now() - Number(villeAiLastShown) < testTime
+        ) {
           villeAi.remove();
           return;
         }
 
-        sessionStorage.setItem("villeAiShownV2", "true");
+        localStorage.setItem("villeAiLastShownV3", Date.now());
 
         /* Vähendatud liikumise seadistus */
 
@@ -1225,7 +1230,7 @@
           villeAi.classList.remove("is-visible");
           villeAi.classList.add("is-leaving");
           villeAi.setAttribute("aria-hidden", "true");
-        }, 10500);
+        }, 10000);
 
         /* VilleAI eemaldatakse alles pärast lahkumist */
 
