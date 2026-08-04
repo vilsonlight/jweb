@@ -1144,39 +1144,6 @@
       });
     </script>
 
-    <!-- VILLEAI TEGELANE -->
-
-    <div class="ville-ai" id="villeAi" aria-hidden="true">
-      <div
-        class="ville-ai-message"
-        id="villeAiMessage"
-        role="status"
-        aria-live="polite"
-      >
-        Hei, olen VilleAI… ärge Villele öelge, et ma siin eputan.
-      </div>
-
-      <div class="ville-ai-stage">
-        <img
-          class="ville-ai-body"
-          src="/images/villeai-body-web.png"
-          alt=""
-          width="470"
-          height="1477"
-          decoding="async"
-        />
-
-        <img
-          class="ville-ai-arm"
-          src="/images/villeai-arm-web.png"
-          alt=""
-          width="470"
-          height="1477"
-          decoding="async"
-        />
-      </div>
-    </div>
-
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const villeAi = document.getElementById("villeAi");
@@ -1186,26 +1153,23 @@
           return;
         }
 
-        const isDesktop = window.matchMedia("(min-width: 701px)").matches;
-
         const reducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
 
-        if (!isDesktop) {
-          return;
-        }
-
         /*
       VilleAI ilmub ühe brauserikülastuse jooksul ainult ühe korra.
+      V2 võimaldab uut mobiiliversiooni kohe katsetada.
     */
 
-        if (sessionStorage.getItem("villeAiShown") === "true") {
+        if (sessionStorage.getItem("villeAiShownV2") === "true") {
           villeAi.remove();
           return;
         }
 
-        sessionStorage.setItem("villeAiShown", "true");
+        sessionStorage.setItem("villeAiShownV2", "true");
+
+        /* Vähendatud liikumise seadistus */
 
         if (reducedMotion) {
           villeAi.classList.add("is-visible", "is-speaking");
@@ -1215,11 +1179,11 @@
             villeAi.classList.remove("is-speaking");
             villeAi.classList.add("is-leaving");
             villeAi.setAttribute("aria-hidden", "true");
-          }, 5000);
+          }, 6000);
 
           setTimeout(function () {
             villeAi.remove();
-          }, 5600);
+          }, 7000);
 
           return;
         }
@@ -1247,26 +1211,27 @@
 
         setTimeout(function () {
           villeAi.classList.remove("is-waving");
-        }, 20000);
+        }, 5000);
 
         /* Jutupilv kaob */
 
         setTimeout(function () {
           villeAi.classList.remove("is-speaking");
-        }, 6800);
+        }, 9000);
 
         /* VilleAI lahkub */
 
         setTimeout(function () {
+          villeAi.classList.remove("is-visible");
           villeAi.classList.add("is-leaving");
           villeAi.setAttribute("aria-hidden", "true");
-        }, 12400);
+        }, 10500);
 
-        /* VilleAI eemaldatakse */
+        /* VilleAI eemaldatakse alles pärast lahkumist */
 
         setTimeout(function () {
           villeAi.remove();
-        }, 8500);
+        }, 11600);
       });
     </script>
   </body>
