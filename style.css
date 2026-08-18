@@ -65,6 +65,7 @@ nav {
 }
 
 .logo-link img {
+  width: auto;
   height: 36px;
   display: block;
 }
@@ -735,7 +736,8 @@ section {
   display: flex;
   align-items: center;
 
-  background-image: url("/images/Hello -back.png");
+  background-color: #06131f;
+  background-image: url("/images/JWEB-hello-background.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -753,10 +755,10 @@ section {
   inset: 0;
   z-index: -2;
 
-  background: rgba(2, 9, 24, 0.3);
+  background: rgba(2, 9, 24, 0.12);
 }
 
-/* Keskosa lisatumendus, et tekst oleks hästi loetav */
+/* Tekstiala loetavus ja JWEB-pildi nähtavus */
 
 .hello-section::after {
   content: "";
@@ -764,12 +766,11 @@ section {
   inset: 0;
   z-index: -1;
 
-  background: radial-gradient(
-    circle at center,
-    rgba(3, 10, 28, 0.28) 0%,
-    rgba(3, 10, 28, 0.48) 38%,
-    rgba(3, 10, 28, 0.2) 70%,
-    rgba(3, 10, 28, 0.08) 100%
+  background: linear-gradient(
+    90deg,
+    rgba(2, 9, 24, 0.72) 0%,
+    rgba(2, 9, 24, 0.58) 50%,
+    rgba(2, 9, 24, 0.38) 100%
   );
 }
 
@@ -790,11 +791,13 @@ section {
 
   text-align: center;
 
-  background: rgba(3, 10, 27, 0.4);
+  background: black;
+
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
 
   border: 1px solid rgba(90, 169, 255, 0.18);
+
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
 }
 
@@ -921,17 +924,17 @@ section {
   }
 
   .hello-section::before {
-    background: rgba(2, 9, 24, 0.56);
+    background: rgba(2, 9, 24, 0.32);
   }
 
   .hello-section::after {
-    background: rgba(2, 9, 24, 0.2);
+    background: rgba(2, 9, 24, 0.38);
   }
 
   .hello-content {
     padding: 42px 22px 44px;
 
-    background: rgba(3, 10, 27, 0.56);
+    background: black;
 
     border-color: rgba(90, 169, 255, 0.14);
   }
@@ -987,8 +990,8 @@ section {
 
 .site-footer {
   padding: 48px 40px 24px;
-  background: #050b18;
-  color: #ffffff;
+  background: black;
+  color: black;
   border-top: 1px solid rgba(78, 205, 196, 0.28);
 }
 
@@ -2095,7 +2098,14 @@ section {
   padding: 80px 30px 86px;
   overflow: hidden;
 
-  background: #061426;
+  background-color: #061426;
+  background-image:
+    linear-gradient(rgba(6, 20, 38, 0.2), rgba(6, 20, 38, 0.32)),
+    url("/images/JWEB-simple-projects-background.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
   color: #ffffff;
 }
 
@@ -2715,8 +2725,6 @@ section {
   }
 }
 
-
-
 /* =========================
    VILLEAI TELEFONIS
 ========================= */
@@ -2734,40 +2742,39 @@ section {
     transform: translateX(calc(100% + 30px));
   }
 }
-  .ville-ai.is-visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
-  }
+.ville-ai.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
 
-  .ville-ai.is-leaving {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(calc(100% + 30px));
-  }
+.ville-ai.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(100% + 30px));
+}
 
-  .ville-ai-message {
-    right: 52%;
-    bottom: 28%;
+.ville-ai-message {
+  right: 52%;
+  bottom: 28%;
 
-    width: min(190px, 48vw);
-    padding: 11px 12px;
+  width: min(190px, 48vw);
+  padding: 11px 12px;
 
-    font-size: 0.8rem;
-    line-height: 1.35;
-  }
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
 
-  .ville-ai-message::after {
-    right: -7px;
-    bottom: 17px;
+.ville-ai-message::after {
+  right: -7px;
+  bottom: 17px;
 
-    width: 13px;
-    height: 13px;
-  }
+  width: 13px;
+  height: 13px;
+}
 
-  .ville-ai-arm {
-    left: 4px;
-  }
+.ville-ai-arm {
+  left: 4px;
 }
 
 /* =========================
@@ -2782,4 +2789,24 @@ section {
     animation: none;
     transition-duration: 0.01ms;
   }
+}
+
+.sales-button {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1.25rem;
+  color: #ffffff;
+  background: #126cff;
+  border: 1px solid #126cff;
+  text-decoration: none;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sales-button:hover,
+.sales-button:focus-visible {
+  color: #126cff;
+  background: transparent;
 }
