@@ -2536,261 +2536,6 @@ section {
   }
 }
 
-/* =========================
-   VILLE AI TEGELANE
-========================= */
-
-.ville-ai {
-  position: fixed;
-  right: 24px;
-  bottom: 0;
-  z-index: 1000;
-
-  width: clamp(140px, 13vw, 230px);
-
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(calc(100% + 60px));
-
-  transition:
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.45s ease,
-    visibility 0.45s ease;
-
-  pointer-events: none;
-}
-
-/* VILLEAI TULEB EKRAANILE */
-
-.ville-ai.is-visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(0);
-}
-
-/* VILLEAI LAHKUB EKRAANILT */
-
-.ville-ai.is-leaving {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(calc(100% + 60px));
-}
-
-/* =========================
-   KEHA JA KÄE ÜHINE ALA
-========================= */
-
-.ville-ai-stage {
-  position: relative;
-
-  width: 100%;
-  aspect-ratio: 1023 / 1537;
-
-  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.42));
-  animation: villeAiFloat 3.5s ease-in-out infinite;
-}
-
-.ville-ai-body,
-.ville-ai-arm {
-  position: absolute;
-  inset: 0;
-
-  display: block;
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-}
-
-/* KEHA */
-
-.ville-ai-body {
-  z-index: 1;
-}
-
-/* ERALDI LEHVITAV KÄSI */
-
-.ville-ai-arm {
-  z-index: 2;
-  left: 6px;
-  transform-origin: 35% 21%;
-
-  /*
-    Käe pöördepunkt ehk õlaliide.
-    Kui õlg liigub, timmi ainult neid kahte arvu.
-  */
-  transform-origin: 35% 21%;
-}
-
-/* =========================
-   KÄE LEHVITAMINE
-========================= */
-
-/*
-  Animatsioon töötab ainult siis,
-  kui JavaScript lisab klassi is-waving.
-*/
-
-.ville-ai.is-waving .ville-ai-arm {
-  animation: villeAiWave 0.65s ease-in-out 3;
-}
-
-@keyframes villeAiWave {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-
-  25% {
-    transform: rotate(-2deg);
-  }
-
-  75% {
-    transform: rotate(2deg);
-  }
-}
-
-/* =========================
-   JUTUPILV
-========================= */
-
-.ville-ai-message {
-  position: absolute;
-  right: 78%;
-  bottom: 32%;
-  z-index: 3;
-
-  width: 230px;
-  padding: 15px 17px;
-
-  color: #ffffff;
-  background: #061426;
-  border: 1px solid #2e9cff;
-
-  font-size: 0.95rem;
-  line-height: 1.5;
-
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
-
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px) scale(0.96);
-  transform-origin: right bottom;
-
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease,
-    visibility 0.3s ease;
-}
-
-/* JUTUPILVE NOOL */
-
-.ville-ai-message::after {
-  content: "";
-
-  position: absolute;
-  right: -9px;
-  bottom: 20px;
-
-  width: 16px;
-  height: 16px;
-
-  background: #061426;
-  border-top: 1px solid #2e9cff;
-  border-right: 1px solid #2e9cff;
-
-  transform: rotate(45deg);
-}
-
-/* JUTUPILV NÄHTAVAKS */
-
-.ville-ai.is-speaking .ville-ai-message {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0) scale(1);
-}
-
-/* =========================
-   VILLEAI KERGE HÕLJUMINE
-========================= */
-
-@keyframes villeAiFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-9px);
-  }
-}
-
-/* =========================
-   VILLEAI TELEFONIS
-========================= */
-
-@media (max-width: 700px) {
-  .ville-ai {
-    display: block;
-
-    right: 6px;
-    bottom: 0;
-
-    /* Tegelase kõrgus ligikaudu 1/3 ekraanist */
-    width: min(calc(33vh * 0.666), 55vw);
-
-    transform: translateX(calc(100% + 30px));
-  }
-}
-.ville-ai.is-visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(0);
-}
-
-.ville-ai.is-leaving {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(calc(100% + 30px));
-}
-
-.ville-ai-message {
-  right: 52%;
-  bottom: 28%;
-
-  width: min(190px, 48vw);
-  padding: 11px 12px;
-
-  font-size: 0.8rem;
-  line-height: 1.35;
-}
-
-.ville-ai-message::after {
-  right: -7px;
-  bottom: 17px;
-
-  width: 13px;
-  height: 13px;
-}
-
-.ville-ai-arm {
-  left: 4px;
-}
-
-/* =========================
-   VÄHENDATUD LIIKUMISE EELISTUS
-========================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .ville-ai,
-  .ville-ai-stage,
-  .ville-ai-arm,
-  .ville-ai-message {
-    animation: none;
-    transition-duration: 0.01ms;
-  }
-}
-
 .sales-button {
   display: inline-block;
   margin-top: 1.25rem;
@@ -2809,4 +2554,185 @@ section {
 .sales-button:focus-visible {
   color: #126cff;
   background: transparent;
+}
+
+/* =========================
+   VILLEAI – KAKS POOSI
+========================= */
+
+.ville-ai {
+  position: fixed;
+  right: 24px;
+  bottom: 0;
+  z-index: 1000;
+
+  width: clamp(160px, 15vw, 250px);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(100% + 60px));
+
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    visibility 0.4s ease;
+
+  pointer-events: none;
+}
+
+/* VilleAI tuleb ekraanile */
+
+.ville-ai.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* VilleAI lahkub ekraanilt */
+
+.ville-ai.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(100% + 60px));
+}
+
+/* =========================
+   PILTIDE ÜHINE ALA
+========================= */
+
+.ville-ai-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+
+  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.4));
+}
+
+.ville-ai-pose {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  transition: opacity 0.35s ease;
+}
+
+/* Esimene poos on alguses nähtav */
+
+.ville-ai-pose-1 {
+  opacity: 1;
+}
+
+/* Teine poos on alguses peidetud */
+
+.ville-ai-pose-2 {
+  opacity: 0;
+}
+
+/* Pooside vahetus */
+
+.ville-ai.is-presenting .ville-ai-pose-1 {
+  opacity: 0;
+}
+
+.ville-ai.is-presenting .ville-ai-pose-2 {
+  opacity: 1;
+}
+
+/* =========================
+   TEKSTIKAST
+========================= */
+
+.ville-ai-message {
+  position: absolute;
+  right: 72%;
+  bottom: 22%;
+  z-index: 3;
+
+  width: 240px;
+  padding: 15px 17px;
+
+  color: #ffffff;
+  background: #061426;
+  border: 1px solid #2e9cff;
+
+  font-size: 0.95rem;
+  line-height: 1.5;
+
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease;
+}
+
+/* Tekstikasti väike nool */
+
+.ville-ai-message::after {
+  content: "";
+
+  position: absolute;
+  right: -8px;
+  bottom: 20px;
+
+  width: 14px;
+  height: 14px;
+
+  background: #061426;
+  border-top: 1px solid #2e9cff;
+  border-right: 1px solid #2e9cff;
+
+  transform: rotate(45deg);
+}
+
+/* Tekstikast ilmub */
+
+.ville-ai.is-speaking .ville-ai-message {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* =========================
+   MOBIIL
+========================= */
+
+@media (max-width: 700px) {
+  .ville-ai {
+    right: 6px;
+    width: min(42vw, 190px);
+  }
+
+  .ville-ai-message {
+    right: 65%;
+    bottom: 20%;
+
+    width: min(190px, 49vw);
+    padding: 11px 12px;
+
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+}
+
+/* =========================
+   VÄHENDATUD LIIKUMINE
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ville-ai,
+  .ville-ai-pose,
+  .ville-ai-message {
+    transition-duration: 0.01ms;
+  }
 }

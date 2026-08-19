@@ -881,34 +881,25 @@
       </div>
     </footer>
 
-    <!-- ASENDA PRAEGUNE .ville-ai ELEMENT SELLEGA -->
+    <!-- VILLEAI -->
     <div class="ville-ai" id="villeAi" aria-hidden="true">
-      <div
-        class="ville-ai-message"
-        id="villeAiMessage"
-        role="status"
-        aria-live="polite"
-      >
-        Hei, olen Ville.Tore sind näha. See suvi ma puhkan rohkem ja veedan aega
-        oma perega !
+      <div class="ville-ai-message" id="villeAiMessage" role="status">
+        Hei, olen Ville. Tore sind näha! See suvi puhkan rohkem ja veedan aega
+        oma perega.
       </div>
 
       <div class="ville-ai-stage">
         <img
-          class="ville-ai-body"
-          src="/images/villeai-body-web.png"
+          class="ville-ai-pose ville-ai-pose-1"
+          src="/images/ville-ai-pose-1.png"
           alt=""
-          width="470"
-          height="1477"
           decoding="async"
         />
 
         <img
-          class="ville-ai-arm"
-          src="/images/villeai-arm-web.png"
+          class="ville-ai-pose ville-ai-pose-2"
+          src="/images/ville-ai-pose-2.png"
           alt=""
-          width="470"
-          height="1477"
           decoding="async"
         />
       </div>
@@ -1151,9 +1142,8 @@
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const villeAi = document.getElementById("villeAi");
-        const villeAiMessage = document.getElementById("villeAiMessage");
 
-        if (!villeAi || !villeAiMessage) {
+        if (!villeAi) {
           return;
         }
 
@@ -1161,86 +1151,56 @@
           "(prefers-reduced-motion: reduce)",
         ).matches;
 
-        /*
-  VilleAI ilmub uuesti vähemalt 10 sekundi möödudes.
-*/
-
-        const villeAiLastShown = localStorage.getItem("villeAiLastShownV3");
-        const testTime = 10 * 1000;
-
-        if (
-          villeAiLastShown &&
-          Date.now() - Number(villeAiLastShown) < testTime
-        ) {
-          villeAi.remove();
-          return;
-        }
-
-        localStorage.setItem("villeAiLastShownV3", Date.now());
-
         /* Vähendatud liikumise seadistus */
 
         if (reducedMotion) {
-          villeAi.classList.add("is-visible", "is-speaking");
+          villeAi.classList.add("is-visible", "is-presenting", "is-speaking");
           villeAi.setAttribute("aria-hidden", "false");
 
           setTimeout(function () {
-            villeAi.classList.remove("is-speaking");
             villeAi.classList.add("is-leaving");
             villeAi.setAttribute("aria-hidden", "true");
-          }, 6000);
+          }, 7000);
 
           setTimeout(function () {
             villeAi.remove();
-          }, 7000);
+          }, 8000);
 
           return;
         }
 
-        /* VilleAI tuleb ekraanile */
+        /* 1. VilleAI ilmub, käed kõrval */
 
         setTimeout(function () {
           villeAi.classList.add("is-visible");
           villeAi.setAttribute("aria-hidden", "false");
         }, 1800);
 
-        /* VilleAI lehvitab */
+        /* 2. 2,5 sekundit hiljem tõstab käe ja ilmub tekst */
 
         setTimeout(function () {
-          villeAi.classList.add("is-waving");
-        }, 2500);
+          villeAi.classList.add("is-presenting", "is-speaking");
+        }, 4300);
 
-        /* Jutupilv ilmub */
-
-        setTimeout(function () {
-          villeAi.classList.add("is-speaking");
-        }, 3000);
-
-        /* Käeliigutus lõpeb */
-
-        setTimeout(function () {
-          villeAi.classList.remove("is-waving");
-        }, 5000);
-
-        /* Jutupilv kaob */
+        /* 3. Tekstikast kaob */
 
         setTimeout(function () {
           villeAi.classList.remove("is-speaking");
-        }, 9000);
+        }, 9500);
 
-        /* VilleAI lahkub */
+        /* 4. VilleAI lahkub */
 
         setTimeout(function () {
           villeAi.classList.remove("is-visible");
           villeAi.classList.add("is-leaving");
           villeAi.setAttribute("aria-hidden", "true");
-        }, 10000);
+        }, 10500);
 
-        /* VilleAI eemaldatakse alles pärast lahkumist */
+        /* 5. VilleAI eemaldatakse lehelt */
 
         setTimeout(function () {
           villeAi.remove();
-        }, 11600);
+        }, 11800);
       });
     </script>
   </body>
