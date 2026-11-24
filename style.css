@@ -313,33 +313,11 @@ section {
   margin: 0 auto;
   padding: 110px 40px 125px;
 
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(2, 8, 22, 0.3) 0%,
-      rgba(2, 8, 22, 0.16) 45%,
-      rgba(2, 8, 22, 0.26) 100%
-    ),
-    url("/images/JWEB-order.png");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-color: #000308;
 
   color: #ffffff;
 
   isolation: isolate;
-}
-
-/* ÕRN ÜLDINE TUMENDUS */
-
-.order-form::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-
-  background: rgba(2, 8, 22, 0.18);
 }
 
 /* KAHE VEERU KONTEINER */
@@ -736,42 +714,11 @@ section {
   display: flex;
   align-items: center;
 
-  background-color: #06131f;
-  background-image: url("/images/JWEB-hello-background.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-color: #000308;
 
   color: #ffffff;
 
   isolation: isolate;
-}
-
-/* Tausta ühtlane tumendamine */
-
-.hello-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-
-  background: rgba(2, 9, 24, 0.12);
-}
-
-/* Tekstiala loetavus ja JWEB-pildi nähtavus */
-
-.hello-section::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-
-  background: linear-gradient(
-    90deg,
-    rgba(2, 9, 24, 0.72) 0%,
-    rgba(2, 9, 24, 0.58) 50%,
-    rgba(2, 9, 24, 0.38) 100%
-  );
 }
 
 .hello-overlay {
@@ -1077,13 +1024,7 @@ section {
   margin: 0 auto;
   padding: 100px 24px 110px;
 
-  background-image:
-    linear-gradient(rgba(2, 8, 22, 0.5), rgba(2, 8, 22, 0.5)),
-    url("/images/WEB-details.jpg");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-color: #000308;
 
   color: #ffffff;
 }
@@ -1319,18 +1260,7 @@ section {
   margin: 0 auto;
   padding: 110px 40px 130px;
 
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(2, 8, 20, 0.2) 0%,
-      rgba(2, 8, 20, 0.08) 55%,
-      rgba(2, 8, 20, 0.02) 100%
-    ),
-    url("/images/JWEB-management.jpg");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-color: #000308;
 
   color: #ffffff;
 }
@@ -1839,11 +1769,7 @@ section {
 .sales-section {
   padding: 110px 40px 130px;
 
-  background-image: url("/images/JWEB-sales7.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
+  background-color: #000308;
   color: #ffffff;
 }
 
@@ -2098,13 +2024,7 @@ section {
   padding: 80px 30px 86px;
   overflow: hidden;
 
-  background-color: #061426;
-  background-image:
-    linear-gradient(rgba(6, 20, 38, 0.2), rgba(6, 20, 38, 0.32)),
-    url("/images/JWEB-simple-projects-background.webp");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-color: #000308;
 
   color: #ffffff;
 }
